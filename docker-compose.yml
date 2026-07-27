@@ -1,0 +1,72 @@
+
+
+services:
+  # 1. Reverse Proxy / Load Balancer (NGINX)
+  load-balancer:
+    image: nginx:alpine
+    container_name: idst-load-balancer
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - web
+      - api
+    networks:
+      - idst-network
+
+  # 2. Client Web MVC
+  web:
+    build:
+      context: .
+      dockerfile: InterDataSoft.Web/Dockerfile
+    container_name: idst-web
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ApiSettings__BaseUrl=http://api:8080
+    volumes:
+      - shared_storage:/app/storage
+    depends_on:
+      - api
+    networks:
+      - idst-network
+
+  # 3. API REST ASP.NET Core
+  api:
+    build:
+      context: .
+      dockerfile: InterDataSoft.API/Dockerfile
+    container_name: idst-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=InterDataSoftDb;User Id=sa;Password=YourStrong@Password2026;TrustServerCertificate=True;
+    volumes:
+      - shared_storage:/app/storage
+    depends_on:
+      - sqlserver
+    networks:
+      - idst-network
+
+  # 4. Base de données SQL Server
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: idst-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrong@Password2026
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql/data
+    networks:
+      - idst-network
+
+# Volumes partagés
+volumes:
+  sqlserver_data:
+  shared_storage:
+
+# Réseau interne
+networks:
+  idst-network:
+    driver: bridge

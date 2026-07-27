@@ -1,0 +1,11 @@
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\bin\Debug\net9.0\InterDataSoft.Domain.deps.json
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\bin\Debug\net9.0\InterDataSoft.Domain.dll
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\bin\Debug\net9.0\InterDataSoft.Domain.pdb
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\obj\Debug\net9.0\InterDataSoft.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\obj\Debug\net9.0\InterDataSoft.Domain.AssemblyInfoInputs.cache
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\obj\Debug\net9.0\InterDataSoft.Domain.AssemblyInfo.cs
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\obj\Debug\net9.0\InterDataSoft.Domain.csproj.CoreCompileInputs.cache
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\obj\Debug\net9.0\InterDataSoft.Domain.dll
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\obj\Debug\net9.0\refint\InterDataSoft.Domain.dll
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\obj\Debug\net9.0\InterDataSoft.Domain.pdb
+C:\Users\talha\Bureau\InterDataSoftTicketing\InterDataSoft.Domain\obj\Debug\net9.0\ref\InterDataSoft.Domain.dll
